@@ -1,3 +1,9 @@
+let firstNumber = [] ;
+let secondNumber = [];
+let operator;
+
+let a = [];
+
 // Basic operators
 
 function add (a, b) {
@@ -22,32 +28,96 @@ function divide (a, b) {
 function operate(num1, oper, num2) {
     switch (oper) {
         case "+":
-            add(num1, num2);
-            break;
+            return add(num1, num2);
         case "-":
-            subtract(num1, num2);
-            break;
-        case "*":
-            multiply(num1, num2);
-            break;
-        case "/":
-            divide(num1, num2);
-            break;
+            return subtract(num1, num2);
+        case "*":            
+            return multiply(num1, num2);
+        case "/":           
+            return divide(num1, num2);
     }
 };
 
+// Number input functions
 
-let firstNumber;
-let secondNumber;
-let operator;
+function clearInput () {
+    display.textContent = a.join("")
+    a = [];
+};
 
 
-// Calculator Display
+// Create calculator Display
 
 const container = document.querySelector(".container");
+const operators = document.querySelector(".operators");
+const numbers = document.querySelector(".numbers");
+const display = document.querySelector(".display")
+const symbols = ["/", "*", "+", "-"];
+const num = [7,8,9,4,5,6,1,2,3,0]
 
-for (let i = 0; i < 18; i++) {
+for (let i = 0; i < 4; i++) {
     let btn = document.createElement("button");
-    btn.textContent = "N8";
-    container.appendChild(btn);
+    btn.textContent = `${symbols[0 + i]}`;
+    btn.value = btn.textContent;
+    btn.className = "operator";
+    operators.appendChild(btn);
+};
+
+for (let i = 0; i <= 9; i++) {
+    let btn = document.createElement("button");
+    btn.textContent = `${[num[ 0 + i]]}`;
+    btn.value = btn.textContent;
+    btn.className = "numKey";
+    numbers.appendChild(btn);
+    
+    if(btn.textContent === "0") {
+        btn.style.width = "66.6%";
+    };
 }
+
+let equal = document.createElement("button");
+equal.textContent = "=";
+equal.className = "equal";
+numbers.appendChild(equal);
+
+let clear = document.createElement("button");
+clear.textContent = "C";
+clear.className = "clear";
+operators.appendChild(clear);
+
+// Adding events 
+
+const todosBotao = document.querySelectorAll("button");
+
+const eventoClicando = (event) => {
+    switch (event.target.className) {
+        case "numKey":
+            a.push(event.target.textContent);
+            display.textContent = a.join("");
+            break;
+
+        case "operator":
+            operator = event.target.textContent;
+            display.textContent = operator;
+            firstNumber = parseInt(a.join(""));
+            clearInput();
+            break;
+
+        case "equal":
+            secondNumber = parseInt(a.join(""));
+            console.log(secondNumber)
+            clearInput();
+            result = operate(firstNumber, operator, secondNumber);
+            display.textContent = result;
+            break;
+
+        case "clear":
+            clearInput();
+            display.textContent = "0";
+    }
+
+};
+
+todosBotao.forEach(botao => {
+    botao.addEventListener("click", eventoClicando)
+})

@@ -24,12 +24,12 @@ body {
     flex-basis: 100%;
     align-self: self-end;
     align-content: center;
-    text-align: center;
+    text-align: end;
     height: 80px;
     border: solid 1px;
     border-radius: 5px;
     font-size:xx-large;
-    padding-top: 20px;
+    padding: 20px 15px 0;
 }
 
 .operators, 

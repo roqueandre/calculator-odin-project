@@ -1,52 +1,47 @@
-let firstNumber = [] ;
-let secondNumber = [];
-let operator;
-
-let a = [];
-
-// Basic operators
-
-function add (a, b) {
-    return a + b;
+function add(num1, num2) {
+    return num1 + num2;
 };
 
-function subtract (a, b) {
-    return a - b;
+function subtract(num1, num2) {
+    return num1 - num2;
 };
 
-function multiply (a, b) {
-    return a * b
+function multiply(num1, num2) {
+    return num1 * num2;
 };
 
-function divide (a, b) {
-    if (b === 0) {
-        return "Zero division cannot be allowed."
-    };
-    return a / b;
-}
+function divide(num1, num2) {
+    return num1 / num2;
+};
 
-function operate(num1, oper, num2) {
-    switch (oper) {
+let firstNumber = 0;
+let secondNumber = 0;
+let operator = null;
+
+function operate(num1, num2, operator) {
+    switch (operator) {
         case "+":
-            return add(num1, num2);
+            return add(num1,num2);
         case "-":
-            return subtract(num1, num2);
-        case "*":            
-            return multiply(num1, num2);
-        case "/":           
-            return divide(num1, num2);
-    }
+            return subtract(num1,num2);
+        case "*":
+            return multiply(num1,num2);
+        case "/":
+            return divide(num1,num2);                        
+    };
 };
 
-// Number input functions
 
 function clearInput () {
-    display.textContent = a.join("")
-    a = [];
-};
+    memory = [];
+    firstNumber = 0;
+    secondNumber = 0;
+    result = 0;
+    operator = null;
+}
 
 
-// Create calculator Display
+// Creating calculator layout
 
 const container = document.querySelector(".container");
 const operators = document.querySelector(".operators");
@@ -85,39 +80,43 @@ clear.textContent = "C";
 clear.className = "clear";
 operators.appendChild(clear);
 
-// Adding events 
+let memory = [];
 
-const todosBotao = document.querySelectorAll("button");
-
-const eventoClicando = (event) => {
+function operations (event) {
     switch (event.target.className) {
         case "numKey":
-            a.push(event.target.textContent);
-            display.textContent = a.join("");
+            memory.push(event.target.textContent);
+            display.textContent = memory.join("");
+            operator === null ? firstNumber = parseInt(memory.join("")) : secondNumber = parseInt(memory.join(""));
+            console.log("primeiro", firstNumber);
+            console.log("segundo", secondNumber);
             break;
 
         case "operator":
+            if (operator != null) {
+                result = operate(firstNumber, secondNumber, operator);
+                display.textContent = result;
+                firstNumber = result;
+            };
+
             operator = event.target.textContent;
-            display.textContent = operator;
-            firstNumber = parseInt(a.join(""));
-            clearInput();
+            memory = [];
             break;
 
         case "equal":
-            secondNumber = parseInt(a.join(""));
-            console.log(secondNumber)
-            clearInput();
-            result = operate(firstNumber, operator, secondNumber);
+            result = operate(firstNumber, secondNumber, operator);
             display.textContent = result;
+            clearInput();
             break;
-
+        
         case "clear":
             clearInput();
             display.textContent = "0";
-    }
+    };
+}; 
 
-};
+const allButtons = document.querySelectorAll("button");
 
-todosBotao.forEach(botao => {
-    botao.addEventListener("click", eventoClicando)
-})
+allButtons.forEach((button) => {
+    button.addEventListener("click", operations);
+});

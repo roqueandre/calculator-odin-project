@@ -11,6 +11,10 @@ function multiply(num1, num2) {
 };
 
 function divide(num1, num2) {
+    if (num2 === 0) {
+        return display.textContent = "Zero divison error";
+        
+    }
     return num1 / num2;
 };
 
@@ -50,6 +54,11 @@ const display = document.querySelector(".display")
 const symbols = ["/", "*", "+", "-"];
 const num = [7,8,9,4,5,6,1,2,3,0]
 
+let clear = document.createElement("button");
+clear.textContent = "C";
+clear.className = "clear";
+operators.appendChild(clear);
+
 for (let i = 0; i < 4; i++) {
     let btn = document.createElement("button");
     btn.textContent = `${symbols[0 + i]}`;
@@ -68,17 +77,14 @@ for (let i = 0; i <= 9; i++) {
     if(btn.textContent === "0") {
         btn.style.width = "66.6%";
     };
-}
+};
 
 let equal = document.createElement("button");
 equal.textContent = "=";
 equal.className = "equal";
+equal.style.fontSize = "16px"
+equal.style.backgroundColor = "rgb(248, 183, 63)";
 numbers.appendChild(equal);
-
-let clear = document.createElement("button");
-clear.textContent = "C";
-clear.className = "clear";
-operators.appendChild(clear);
 
 let memory = [];
 

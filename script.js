@@ -1,3 +1,5 @@
+// Basic operation functions
+
 function add(num1, num2) {
     return num1 + num2;
 };
@@ -18,9 +20,7 @@ function divide(num1, num2) {
     return num1 / num2;
 };
 
-let firstNumber = 0;
-let secondNumber = 0;
-let operator = null;
+
 
 function operate(num1, num2, operator) {
     switch (operator) {
@@ -35,6 +35,7 @@ function operate(num1, num2, operator) {
     };
 };
 
+// Clears all values
 
 function clearInput () {
     memory = [];
@@ -42,10 +43,17 @@ function clearInput () {
     secondNumber = 0;
     result = 0;
     operator = null;
-}
+};
 
 
-// Creating calculator layout
+// Variables tha will store data from operations
+
+let firstNumber = 0;
+let secondNumber = 0;
+let operator = null;
+let memory = [];
+
+// Creating calculator layout using for loop and an array to populate keys text content 
 
 const container = document.querySelector(".container");
 const operators = document.querySelector(".operators");
@@ -83,14 +91,16 @@ let equal = document.createElement("button");
 equal.textContent = "=";
 equal.className = "equal";
 equal.style.fontSize = "16px"
-equal.style.backgroundColor = "rgb(248, 183, 63)";
+equal.style.backgroundColor = "rgb(236, 168, 40)";
 numbers.appendChild(equal);
 
-let memory = [];
+
+// Creating event with switch case tat compares class name
 
 function operations (event) {
     switch (event.target.className) {
         case "numKey":
+            // Store value in an array then concatenate when user input more than single digit numbers
             memory.push(event.target.textContent);
             display.textContent = memory.join("");
             operator === null ? firstNumber = parseInt(memory.join("")) : secondNumber = parseInt(memory.join(""));
@@ -99,6 +109,7 @@ function operations (event) {
             break;
 
         case "operator":
+            // Check operator value to see if has something. If so show the result before continuing the operation
             if (operator != null) {
                 result = operate(firstNumber, secondNumber, operator);
                 display.textContent = result;
@@ -111,7 +122,7 @@ function operations (event) {
 
         case "equal":
             result = operate(firstNumber, secondNumber, operator);
-            display.textContent = result;
+            display.textContent = result.toFixed(10);
             clearInput();
             break;
         
